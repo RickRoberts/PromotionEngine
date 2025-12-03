@@ -1,0 +1,59 @@
+promotion-engine/
+├─ src/
+│  ├─ PromotionEngine.Api/          # ASP.NET Core Web API (Cart + Promotions endpoints)
+│  │  ├─ Controllers/
+│  │  │  ├─ CartController.cs
+│  │  │  ├─ PromotionsController.cs
+│  │  ├─ Models/                    # API DTOs (requests/responses)
+│  │  ├─ Configuration/
+│  │  ├─ Program.cs
+│  │  └─ appsettings.json
+│  │
+│  ├─ PromotionEngine.Domain/       # Core domain models & interfaces
+│  │  ├─ Entities/
+│  │  │  ├─ Product.cs
+│  │  │  ├─ Promotion.cs
+│  │  │  ├─ PromotionType.cs
+│  │  │  ├─ Cart.cs
+│  │  │  └─ CartItem.cs
+│  │  ├─ Enums/
+│  │  │  └─ PromotionTypeEnum.cs
+│  │  ├─ Interfaces/
+│  │  │  ├─ IPromotionRepository.cs
+│  │  │  ├─ IProductRepository.cs
+│  │  │  ├─ ICartRepository.cs
+│  │  │  └─ IPromotionEngine.cs
+│  │  ├─ Services/
+│  │  │  └─ PromotionEngineService.cs   # Rule evaluation logic
+│  │  └─ ValueObjects/
+│  │
+│  ├─ PromotionEngine.Infrastructure/   # EF Core, SQL, implementations
+│  │  ├─ Data/
+│  │  │  ├─ PromotionEngineDbContext.cs
+│  │  │  ├─ Configurations/    # Fluent API configs
+│  │  ├─ Repositories/
+│  │  │  ├─ PromotionRepository.cs
+│  │  │  ├─ ProductRepository.cs
+│  │  │  └─ CartRepository.cs
+│  │  ├─ Migrations/
+│  │  └─ DependencyInjection.cs
+│  │
+│  ├─ PromotionEngine.Application/      # (optional) Application services / use-cases
+│  │  ├─ Cart/
+│  │  │  ├─ Commands/
+│  │  │  └─ Queries/
+│  │  ├─ Promotions/
+│  │  └─ Common/
+│  │
+│  └─ PromotionEngine.Shared/          # shared types, constants, maybe contracts
+│
+├─ tests/
+│  ├─ PromotionEngine.Domain.Tests/
+│  │  ├─ PromotionEngineServiceTests.cs
+│  ├─ PromotionEngine.Api.Tests/
+│  └─ PromotionEngine.Infrastructure.Tests/
+│
+├─ sql/
+│  ├─ 01_promotions_schema.sql
+│
+└─ README.md
